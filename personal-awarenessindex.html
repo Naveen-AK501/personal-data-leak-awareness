@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Data Leak Awareness</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaf2f8;
+            text-align: center;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: auto;
+        }
+        textarea {
+            width: 90%;
+            height: 120px;
+            padding: 10px;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Personal Data Leak Awareness</h1>
+    <p>Check text for information that should be kept private.</p>
+
+    <textarea id="userText"
+    placeholder="Enter sample text here..."></textarea>
+
+    <br><br>
+    <button onclick="checkData()">Check Text</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+function checkData() {
+    let text = document.getElementById("userText").value;
+    let result = document.getElementById("result");
+
+    let phone = /\b[6-9]\d{9}\b/;
+    let email = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
+    let aadhaar = /\b\d{12}\b/;
+
+    let warnings = [];
+
+    if (phone.test(text)) {
+        warnings.push("Possible phone number detected!");
+    }
+
+    if (email.test(text)) {
+        warnings.push("Possible email address detected!");
+    }
+
+    if (aadhaar.test(text)) {
+        warnings.push("Possible 12-digit ID number detected!");
+    }
+
+    if (warnings.length > 0) {
+        result.innerHTML = warnings.join("<br>");
+        result.style.color = "red";
+    } else {
+        result.innerHTML = "No common personal data patterns detected.";
+        result.style.color = "green";
+    }
+}
+</script>
+
+</body>
+</html>
